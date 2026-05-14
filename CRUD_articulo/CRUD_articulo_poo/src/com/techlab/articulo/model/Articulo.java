@@ -1,22 +1,24 @@
 package com.techlab.articulo.model;
 
-public class Articulo {
+public abstract class Articulo {
 
     //atributos
     private int codigo;
     private String nombre;
     private double precio;
+    private Categoria categoria;
 
     //methods
     
     //constructor vacio
-    public Articulo(){};
+    public Articulo(){}
 
     //constructor con parametros
-    public Articulo(int cod, String name, double price){
+    public Articulo(int cod, String name, double price, Categoria categ){
         this.codigo = cod;
         this.nombre = name;
         this.precio = price;
+        this.categoria = categ;
     }
 
     //getters y setters
@@ -44,5 +46,28 @@ public class Articulo {
         this.precio = prec;
     }
 
+    public Categoria getCategoria(){
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categ){
+        this.categoria = categ;
+    }
+
+    //metodo abstracto
+    public abstract String getTipoArticulo();
+    public abstract String getDetalleEspecifico();
+
+    @Override
+    public String toString(){
+        return "Articulo {" + 
+        "codigo=" + codigo +
+        ", nombre=" + nombre +
+        ", precio=" + precio +
+        ", categoria=" + categoria.getNombre() +
+        ", tipo=" + this.getTipoArticulo() +
+        ", detalle=" + this.getDetalleEspecifico()+
+        "}";
+    }
 
 }
