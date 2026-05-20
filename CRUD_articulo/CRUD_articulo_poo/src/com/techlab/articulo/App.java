@@ -130,6 +130,7 @@ public class App {
 
                 if(art instanceof ArticuloElectronico){
                     System.out.println("detalle especifico: " + art.getDetalleEspecifico());
+                    System.out.println("precio final calculado: " + art.calcularPrecioFinal());
                 }
             }
                
@@ -196,6 +197,7 @@ public class App {
                 }   
 
                 System.out.println("Articulo modificado existosamente");
+                System.out.println("Nuevo precio final: " + art.calcularPrecioFinal());
         }
         
 

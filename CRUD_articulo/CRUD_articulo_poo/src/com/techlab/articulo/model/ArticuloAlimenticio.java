@@ -36,4 +36,17 @@ public class ArticuloAlimenticio extends Articulo {
         return super.toString() + "[subtipo alimenticio]";
     }
 
+    @Override
+    public double calcularPrecioFinal(){
+        if(diasParaVencimiento <=3){
+            return getPrecio() * 0.80;
+        }
+
+        if(diasParaVencimiento <=7){
+            return getPrecio() * 0.90;
+        }
+
+        return getPrecio();
+    }
+
 }

@@ -1,6 +1,8 @@
 package com.techlab.articulo.model;
 
-public abstract class Articulo {
+import com.techlab.articulo.interfaces.Calculable;
+
+public abstract class Articulo implements Calculable {
 
     //atributos
     private int codigo;
@@ -61,12 +63,13 @@ public abstract class Articulo {
     @Override
     public String toString(){
         return "Articulo {" + 
-        "codigo=" + codigo +
-        ", nombre=" + nombre +
-        ", precio=" + precio +
-        ", categoria=" + categoria.getNombre() +
-        ", tipo=" + this.getTipoArticulo() +
-        ", detalle=" + this.getDetalleEspecifico()+
+        "codigo= " + codigo +
+        ", nombre= " + nombre +
+        ", precio= " + precio +
+        ", categoria= " + categoria.getNombre() +
+        ", tipo= " + this.getTipoArticulo() +
+        ", detalle= " + this.getDetalleEspecifico() +
+        ", precio final= " + calcularPrecioFinal() +
         "}";
     }
 

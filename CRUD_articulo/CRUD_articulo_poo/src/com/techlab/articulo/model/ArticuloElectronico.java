@@ -38,4 +38,12 @@ public class ArticuloElectronico extends Articulo {
     public String toString(){
         return super.toString() + "[subtipo electronico]";
     }
+
+    @Override
+    public double calcularPrecioFinal(){
+        if(garantiaMeses > 12){
+            return getPrecio() * 1.10;
+        }
+        return getPrecio();
+    }
 }
